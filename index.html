@@ -347,6 +347,11 @@
     border-radius:6px;
     box-shadow:inset 0 2px 3px rgba(255,220,180,.5), inset 0 -2px 4px rgba(80,10,0,.45);
   }
+  .lay-bbq{
+    background:linear-gradient(180deg,#d78238,#a34816 58%,#571f06);
+    border-radius:6px;
+    box-shadow:inset 0 2px 3px rgba(255,218,160,.45), inset 0 -2px 4px rgba(35,8,0,.6);
+  }
   .lay-fries{
     background:
       linear-gradient(180deg,rgba(0,0,0,0) 0 40%,#d8352a 40% 100%),
@@ -650,7 +655,7 @@
   .optHard .screen, .optHard .hud, .optHard .setCard, .optHard .bmModal,
   .optHard #bmGate, .optHard #sbLock, .optHard #bmPrompt{will-change:opacity}
   .optHard .heroCanvas, .optHard .heroWrap::before, .optHard .heroWrap::after,
-  .optHard .puff, .optHard .float, .optHard .scA::after,
+  .optHard .puff, .optHard .float, .optHard .flake, .optHard .scA::after,
   .optHard .scFlies, .optHard .scTrash i{will-change:transform,opacity}
   .buildTag{font-size:9px;font-weight:700;letter-spacing:.08em;color:#6f5d4c;opacity:.7;margin-top:2px}
   .scores ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
@@ -1214,6 +1219,35 @@
   .task .claim.ready{animation:claimPulse 1s infinite}
   @keyframes claimPulse{50%{transform:scale(1.06);box-shadow:0 0 14px rgba(255,180,60,.6)}}
 
+  .nyHero{width:100%;max-width:360px;padding:12px 14px;border-radius:16px;text-align:left;
+    background:linear-gradient(180deg,rgba(120,190,255,.14),rgba(255,255,255,.02));
+    border:1px solid rgba(160,215,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 22px rgba(0,0,0,.28)}
+  .nyHeroTop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .nyHeroTop b{display:block;font-size:13px;font-weight:900;color:#e7f4ff}
+  .nyHeroTop span{display:block;margin-top:2px;font-size:9.5px;font-weight:750;color:#9fb8cc}
+  .nyPts{text-align:right;flex:none}
+  .nyPts b{font-size:26px;line-height:1;color:#bfe6ff;font-variant-numeric:tabular-nums}
+  .nyPts small{display:block;margin-top:2px;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#8fa8bd;font-weight:900}
+  .nyBar{height:8px;border-radius:99px;overflow:hidden;margin-top:10px;background:#26323d;border:1px solid rgba(255,255,255,.06)}
+  .nyBar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#5fb8ff,#a8ecff);transition:width .3s}
+  .nyTrack{display:flex;flex-direction:column;gap:6px;width:100%;max-width:360px}
+  .nyReward{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:13px;
+    background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.012));
+    border:1px solid rgba(255,255,255,.09)}
+  .nyReward.ready{border-color:rgba(120,205,255,.6);box-shadow:0 0 14px rgba(80,180,255,.22)}
+  .nyReward.done{opacity:.52}
+  .nyRwNo{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:10px;font-weight:950;
+    color:#06202e;background:linear-gradient(180deg,#bfe9ff,#73c7ff)}
+  .nyRwInfo{flex:1;min-width:0;text-align:left}
+  .nyRwInfo b{display:block;font-size:11px;font-weight:850;color:#e6f3ff}
+  .nyRwInfo span{display:block;margin-top:1px;font-size:8.5px;font-weight:800;color:#8ea8bd}
+  .nyReward .claim{flex:none;padding:6px 9px;border-radius:9px;cursor:pointer;font-family:inherit;font-size:9.5px;font-weight:900;color:#06202e;white-space:nowrap;
+    background:linear-gradient(180deg,#bfe9ff,#73c7ff);border:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+  .nyReward .claim:disabled{opacity:.35;background:rgba(255,255,255,.1);color:#9d8771;box-shadow:none}
+  .nyReward .claim.ready{animation:claimPulse 1s infinite}
+  .nyLocked{width:100%;max-width:360px;padding:16px 12px;border-radius:14px;font-size:10.5px;font-weight:800;color:#93a9bb;
+    background:rgba(255,255,255,.035);border:1px dashed rgba(160,215,255,.22)}
+
   .starsBig{display:flex;gap:8px;justify-content:center;font-size:40px;line-height:1;color:#4a3a30;letter-spacing:2px}
   .starsBig .on{color:#ffcf6e;filter:drop-shadow(0 0 12px rgba(255,190,70,.6))}
   .campReward{font-size:13px;font-weight:800;color:#b7a28d}
@@ -1337,6 +1371,51 @@
   }
   .range::-moz-range-track{height:6px;border-radius:99px;background:linear-gradient(90deg,#ffb63d,#ef7d16)}
   .range::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#ffd270;border:1px solid rgba(120,70,10,.35)}
+  .range#setVol,.range#qSetVol{--vol:100%}
+  .range#setVol::-webkit-slider-runnable-track,.range#qSetVol::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ffb63d 0%,#ffb63d var(--vol),#4a403a var(--vol),#4a403a 100%)}
+  .range#setVol::-moz-range-track,.range#qSetVol::-moz-range-track{background:linear-gradient(90deg,#ffb63d 0%,#ffb63d var(--vol),#4a403a var(--vol),#4a403a 100%)}
+  .setRow.hidden{display:none}
+  .quickSet{
+    width:100%;max-width:360px;padding:8px 10px 10px;border-radius:16px;text-align:left;
+    background:linear-gradient(180deg,rgba(255,240,215,.07),rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.09);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 18px rgba(0,0,0,.22);
+  }
+  .quickHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:1px 2px 2px}
+  .quickHead b{font-size:11.5px;font-weight:900;color:#f4e7d5}
+  .quickHead span{font-size:9px;font-weight:750;color:#8f7862}
+  .quickGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+  .qBtn{
+    display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:32px;
+    padding:6px 8px;border-radius:11px;cursor:pointer;font-family:inherit;
+    font-size:10.5px;font-weight:850;color:#cab7a4;text-align:left;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  }
+  .qBtn:active{transform:scale(.97)}
+  .qBtn i{
+    position:relative;flex:none;width:30px;height:17px;border-radius:99px;
+    background:#423228;border:1px solid rgba(255,255,255,.12);transition:background .2s;
+  }
+  .qBtn i::after{
+    content:"";position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;
+    background:linear-gradient(180deg,#e9dccb,#b7a28d);box-shadow:0 1px 3px rgba(0,0,0,.4);
+    transition:transform .2s,background .2s;
+  }
+  .qBtn.on{color:#fff;border-color:rgba(255,190,80,.34);background:rgba(255,160,50,.09)}
+  .qBtn.on i{background:linear-gradient(180deg,#ffb63d,#ef7d16);border-color:rgba(255,220,150,.5)}
+  .qBtn.on i::after{transform:translateX(13px);background:linear-gradient(180deg,#fff6e2,#ffd270)}
+  .qBtn.hidden{display:none}
+  .qVol{display:flex;align-items:center;gap:8px;margin-top:7px;padding:0 2px;font-size:10px;font-weight:800;color:#c9b6a2}
+  .qVol .range{flex:1;width:auto;min-width:0}
+  .qVol b{flex:none;min-width:34px;text-align:right;font-size:10px;color:#ffce6d;font-variant-numeric:tabular-nums}
+  .optPlus .setCard,.optPlus .quickSet,.optPlus .task,.optPlus .navBtn,
+  .optPlus .scores,.optPlus .orderCard,.optPlus .modeRow{contain:layout style}
+  .optPlus .screen,.optPlus .caseStage,.optPlus .bmModal,.optPlus #bmGate,
+  .optPlus #sbLock,.optPlus #bmPrompt{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .optPlus .layer,.optPlus .ing,.optPlus .navBtn,.optPlus .task,.optPlus .sc,
+  .optPlus .dotBadge,.optPlus .ibBurger,.optPlus .orderCard,.optPlus .avatar{
+    will-change:auto;-webkit-backface-visibility:visible;backface-visibility:visible
+  }
   .dangerBtn{
     flex:none;padding:8px 12px;border-radius:10px;cursor:pointer;font-family:inherit;
     font-size:11px;font-weight:900;color:#fff;
@@ -1471,6 +1550,7 @@
   }
   .recipeCard.empty{justify-content:center;color:#8d7762;font-size:11.5px;font-weight:600}
   .navBtn .dotBadge[hidden]{display:none!important}
+  .navBtn[hidden]{display:none!important}
   .navBtn .dotBadge{min-width:16px;height:16px;line-height:1}
   .navBtn.alert{border-color:rgba(255,70,55,.85);box-shadow:0 0 16px rgba(255,60,45,.45),inset 0 1px 0 rgba(255,255,255,.12)}
   .runTimeBar{height:5px;border-radius:99px;background:rgba(0,0,0,.38);overflow:hidden;margin-top:5px;border:1px solid rgba(255,255,255,.08)}
@@ -1551,12 +1631,24 @@
       <button class="navBtn" id="campaignBtn" type="button"><b>Кампания</b><span id="campProg">0/12</span></button>
       <button class="navBtn" id="kitchenBtn" type="button"><b>Кухня</b><span id="kitchenLvl">ур. 0</span></button>
       <button class="navBtn" id="dailyBtn" type="button"><b>Награды</b><span id="dailyBadgeTxt">0/5</span><i class="dotBadge" id="dailyDot" hidden></i></button>
+      <button class="navBtn" id="nyBtn" type="button"><b>Новый год</b><span id="nyNav">с 15.12</span><i class="dotBadge" id="nyDot" hidden></i></button>
       <button class="navBtn" id="skinBtn" type="button"><b>Скины</b><span id="skinCount">0/10</span></button>
       <button class="navBtn" id="petBtn" type="button"><b>Питомцы</b><span id="petCount">0/6</span></button>
       <button class="navBtn" id="prestigeBtnNav" type="button"><b>Перерождение</b><span id="prestigeNav">0 очк.</span></button>
       <button class="navBtn" id="wheelBtnNav" type="button"><b>Рулетка</b><span id="wheelNav">бесплатно</span><i class="dotBadge" id="wheelDot" hidden></i></button>
       <button class="navBtn" id="promoBtn" type="button"><b>Промокоды</b></button>
       <button class="navBtn" id="sandboxBtn" type="button"><b>Песочница</b><span id="sandboxCount">0 рец.</span></button>
+    </div>
+    <div class="quickSet" id="quickSet">
+      <div class="quickHead"><b>Настройки</b><span>быстрый доступ</span></div>
+      <div class="quickGrid">
+        <button class="qBtn on" id="qSetSound" type="button" role="switch" aria-checked="true"><span>Звуки</span><i></i></button>
+        <button class="qBtn on" id="qSetMusic" type="button" role="switch" aria-checked="true"><span>Музыка</span><i></i></button>
+        <button class="qBtn" id="qSetOpt" type="button" role="switch" aria-checked="false"><span>Оптимизация</span><i></i></button>
+        <button class="qBtn hidden" id="qSetOptPlus" type="button" role="switch" aria-checked="false"><span>Оптимизация +</span><i></i></button>
+        <button class="qBtn on" id="qSetVibro" type="button" role="switch" aria-checked="true"><span>Вибрация</span><i></i></button>
+      </div>
+      <label class="qVol">Громкость <input class="range" id="qSetVol" type="range" min="0" max="100" step="5" value="100" aria-label="Громкость звуков"><b id="qSetVolVal">100%</b></label>
     </div>
     <div class="achRow" id="achRow"></div>
     <div class="achCount" id="achCount"></div>
@@ -1701,6 +1793,22 @@
     <button class="cta ghost" id="dailyBackBtn" type="button">Назад</button>
   </div>
 
+  <div class="screen hidden" id="nyScreen">
+    <div class="title">Новогодний пасс<small id="nySub">15–31 декабря · ежедневные задания</small></div>
+    <div class="nyHero">
+      <div class="nyHeroTop">
+        <div><b id="nyStatus">Старт 15 декабря</b><span id="nyTimer">Ждём открытия</span></div>
+        <div class="nyPts"><b id="nyPoints">0</b><small>очков</small></div>
+      </div>
+      <div class="nyBar"><i id="nyBarFill"></i></div>
+    </div>
+    <div class="taskHead"><span>Задания дня</span><span id="nyDayLabel"></span></div>
+    <div class="taskList" id="nyTaskList"></div>
+    <div class="taskHead"><span>Награды пасса</span></div>
+    <div class="nyTrack" id="nyTrack"></div>
+    <button class="cta ghost" id="nyBackBtn" type="button">Назад</button>
+  </div>
+
   <div class="screen hidden" id="promoScreen">
     <div class="title">Промокоды<small>активация за 3 шага</small></div>
     <div class="promoGuide">
@@ -1813,12 +1921,15 @@
         <button class="switch on" id="setMusic" type="button" role="switch" aria-checked="true"><i></i></button>
       </div>
       <div class="setRow">
-        <div class="setInfo"><b>Оптимизация</b><span>Максимум FPS · тот же вид</span></div>
+        <div class="setInfo"><b>Оптимизация MAX</b><span>Максимум FPS · без потери качества</span></div>
         <button class="switch" id="setOpt" type="button" role="switch" aria-checked="false"><i></i></button>
       </div>
+      <div class="setRow hidden" id="optPlusRow">
+        <div class="setInfo"><b>Оптимизация +</b><span>Жёсткий режим · авто-качество при просадке</span></div>
+        <button class="switch" id="setOptPlus" type="button" role="switch" aria-checked="false"><i></i></button>
+      </div>
       <div class="setRow">
-        <div class="setInfo"><b>Новогодний режим</b><span>Снег везде · снежки для клиентов · праздничные звуки</span></div>
-        <button class="switch" id="setXmas" type="button" role="switch" aria-checked="false"><i></i></button>
+        <div class="setInfo"><b>Новогодний режим</b><span>Авто 1–31 декабря · снег · снежки · праздничные звуки</span></div>
       </div>
       <div class="setNote hidden" id="xmasCredit">Музыка: Jingle Bells (Calm) — Kevin MacLeod, CC BY 3.0 · колокольчики: The Midnite Wolf, CC0</div>
       <div class="setRow">
@@ -1918,6 +2029,7 @@
     bacon:     { name:'Бекон',         w:144, h:10 },
     pickle:    { name:'Огурец',        w:134, h:10 },
     sauce:     { name:'Соус',          w:138, h:8  },
+    bbq:       { name:'Барбекю',       w:140, h:8  },
     egg:       { name:'Яйцо',          w:148, h:10 },
     jalapeno:  { name:'Халапеньо',     w:138, h:8  },
     snow:      { name:'Снежок',        w:92,  h:12 },
@@ -1925,7 +2037,8 @@
     cola:      { name:'Напиток',       w:66,  h:92 },
     mandarin:  { name:'Мандарин',      w:76,  h:76 }
   };
-  const FILLINGS = ['patty','cheese','lettuce','tomato','onion','bacon','pickle','sauce','egg','jalapeno'];
+  const FILLINGS = ['patty','cheese','lettuce','tomato','onion','bacon','pickle','sauce','bbq','egg','jalapeno'];
+  const isSauceId = id => id === 'sauce' || id === 'bbq';
   const SNOW_ID = 'snow';
   const PAL_SLOTS = 9;
 
@@ -2277,6 +2390,27 @@
     { id:'served_60', name:'Обслужи 60 клиентов', target:60, key:'served', reward:310 },
     { id:'coins_600', name:'Заработай 600 монет', target:600, key:'coins', reward:260 }
   ];
+  const NY_ID_SET = {
+    served_5:1, served_8:1, served_10:1, served_12:1, served_15:1,
+    coins_50:1, coins_80:1, coins_100:1, coins_120:1, coins_150:1,
+    perfect_2:1, perfect_3:1, perfect_4:1, combo_3:1, combo_4:1, combo_5:1,
+    meals_1:1, meals_2:1, bigs_1:1, bigs_2:1, vip_1:1, critic_1:1,
+    kid_1:1, kid_2:1, hurry_1:1, hurry_2:1, tips_30:1, tips_50:1,
+    level_2:1, level_3:1, powers_1:1, powers_2:1
+  };
+  const NY_POOL = DAILY_POOL.filter(t => NY_ID_SET[t.id]);
+  const NY_REWARDS = [
+    { p:3,  name:'100 монет',              coins:100 },
+    { p:6,  name:'3 подсказки',            grant:{ hint:3 } },
+    { p:9,  name:'3 заморозки',            grant:{ freeze:3 } },
+    { p:12, name:'300 монет',              coins:300 },
+    { p:15, name:'5 пропусков',            grant:{ skip:5 } },
+    { p:18, name:'500 монет',              coins:500 },
+    { p:21, name:'3 жизни',                grant:{ life:3 } },
+    { p:24, name:'×2 монеты на смену',     mult:2 },
+    { p:27, name:'800 монет',              coins:800 },
+    { p:30, name:'1500 монет',             coins:1500 }
+  ];
   function dailyHash(s){
     let h = 2166136261 >>> 0;
     for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
@@ -2292,6 +2426,21 @@
     for(let i = 0; i < 5; i++) out.push(DAILY_POOL[idx[i]].id);
     return out;
   }
+  function pickNyTasks(k){
+    let r = dailyHash('ny:' + k) >>> 0;
+    const idx = [];
+    for(let i = 0; i < NY_POOL.length; i++) idx.push(i);
+    const rnd = () => { r = (Math.imul(r, 1664525) + 1013904223) >>> 0; return r / 4294967296; };
+    for(let i = idx.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); const tmp = idx[i]; idx[i] = idx[j]; idx[j] = tmp; }
+    const seen = {}, out = [];
+    for(let i = 0; i < idx.length && out.length < 3; i++){
+      const t = NY_POOL[idx[i]];
+      if(seen[t.key]) continue;
+      seen[t.key] = 1;
+      out.push(t.id);
+    }
+    return out;
+  }
   function tasksByIds(ids){
     const map = {};
     for(let i = 0; i < DAILY_POOL.length; i++) map[DAILY_POOL[i].id] = DAILY_POOL[i];
@@ -2300,6 +2449,7 @@
     return out.length ? out : DAILY_POOL.slice(0, 5);
   }
   let DAILY_TASKS = DAILY_POOL.slice(0, 5);
+  let NY_TASKS = [];
 
   const el = {
     score:$('score'), coins:$('coins'), level:$('level'), lives:$('lives'),
@@ -2342,14 +2492,19 @@
     wheelScreen:$('wheelScreen'), wheelDisc:$('wheelDisc'), wheelLabels:$('wheelLabels'), wheelMsg:$('wheelMsg'), wheelTimer:$('wheelTimer'), wheelBtn:$('wheelBtn'), wheelLegend:$('wheelLegend'), wheelBackBtn:$('wheelBackBtn'), wheelBtnNav:$('wheelBtnNav'), wheelNav:$('wheelNav'),
     dailyScreen:$('dailyScreen'), dailyBonus:$('dailyBonus'), bonusSum:$('bonusSum'), streakRow:$('streakRow'),
     bonusBtn:$('bonusBtn'), taskList:$('taskList'), dailyBackBtn:$('dailyBackBtn'), dailyReroll:$('dailyReroll'),
+    nyBtn:$('nyBtn'), nyNav:$('nyNav'), nyDot:$('nyDot'), nyScreen:$('nyScreen'), nySub:$('nySub'), nyStatus:$('nyStatus'),
+    nyTimer:$('nyTimer'), nyPoints:$('nyPoints'), nyBarFill:$('nyBarFill'), nyDayLabel:$('nyDayLabel'),
+    nyTaskList:$('nyTaskList'), nyTrack:$('nyTrack'), nyBackBtn:$('nyBackBtn'),
     bonusTimer:$('bonusTimer'), dailyOffer:$('dailyOffer'), doSum:$('doSum'), doText:$('doText'), doClaim:$('doClaim'), doLater:$('doLater'),
     streakFlame:$('streakFlame'), flameLabel:$('flameLabel'), flameBurst:$('flameBurst'), burstFlame:$('burstFlame'), burstText:$('burstText'),
     promoBtn:$('promoBtn'), promoScreen:$('promoScreen'), promoInput:$('promoInput'),
     promoApply:$('promoApply'), promoMsg:$('promoMsg'), promoFlash:$('promoFlash'), promoBackBtn:$('promoBackBtn'),
     promoStep1:$('promoStep1'), promoStep2:$('promoStep2'), promoStep3:$('promoStep3'),
     settingsScreen:$('settingsScreen'), settingsBtn:$('settingsBtn'), setSound:$('setSound'), setMusic:$('setMusic'), setVol:$('setVol'),
-    setVolVal:$('setVolVal'), setVibro:$('setVibro'), setOpt:$('setOpt'), setXmas:$('setXmas'), xmasCredit:$('xmasCredit'), resetBtn:$('resetBtn'), resetConfirm:$('resetConfirm'),
+    setVolVal:$('setVolVal'), setVibro:$('setVibro'), setOpt:$('setOpt'), setOptPlus:$('setOptPlus'), optPlusRow:$('optPlusRow'), xmasCredit:$('xmasCredit'), resetBtn:$('resetBtn'), resetConfirm:$('resetConfirm'),
     resetYes:$('resetYes'), resetNo:$('resetNo'), settingsBackBtn:$('settingsBackBtn'),
+    qSetSound:$('qSetSound'), qSetMusic:$('qSetMusic'), qSetVol:$('qSetVol'), qSetVolVal:$('qSetVolVal'), qSetVibro:$('qSetVibro'),
+    qSetOpt:$('qSetOpt'), qSetOptPlus:$('qSetOptPlus'),
     campResultScreen:$('campResultScreen'), campResTitle:$('campResTitle'), campResSub:$('campResSub'),
     campResStars:$('campResStars'), campResReward:$('campResReward'),
     campNextBtn:$('campNextBtn'), campRetryBtn:$('campRetryBtn'), campResultBack:$('campResultBack'),
@@ -2389,7 +2544,7 @@
   const profile = (() => {
     const d = { coins:0, mode:'classic', ach:{}, burgers:0, bestCombo:0, tutorialDone:false,
       upg:{}, campaign:{ unlocked:1, stars:{} }, daily:null, bonusDay:'', bonusStreak:0, bonusAt:0, bonusSkip:false,
-      sfxVol:1, vibro:true, music:true, opt:false, xmas:false, recipes:[], sbxAdmin:false,
+      sfxVol:1, vibro:true, music:true, opt:false, optPlus:false, xmas:false, recipes:[], sbxAdmin:false, ny:null,
       skins:{}, skin:'default', pets:{}, activePet:null, prestige:0, pp:0, prestigeBurgers:0, prestigeDay:'', prestigeToday:0, wheelDay:'', wheelSpinDay:'', wheelSpins:0, intro:false,
       promo:{ codes:[], redeemed:{}, boosts:{ coinMult:1, coinShifts:0, grant:{ freeze:0, hint:0, skip:0, life:0 } } },
       stats:{ earned:0, play:0, perfect:0, orders:0 }, hardcoreWarned:false };
@@ -2416,6 +2571,7 @@
     d.vibro = d.vibro !== false;
     d.music = d.music !== false;
     d.opt = d.opt === true;
+    d.optPlus = d.optPlus === true;
     d.xmas = d.xmas === true;
     d.sbCfg = normSbCfg(d.sbCfg);
     d.sbxAdmin = !!d.sbxAdmin;
@@ -2435,6 +2591,7 @@
     if(d.prestigeDay !== today){ d.prestigeDay = today; d.prestigeToday = 0; }
     if(d.wheelSpinDay !== today){ d.wheelSpinDay = today; d.wheelSpins = 0; }
     d.intro = !!d.intro;
+    if(!d.ny || typeof d.ny !== 'object') d.ny = null;
     d.hardcoreWarned = d.hardcoreWarned === true;
     if(!d.stats || typeof d.stats !== 'object') d.stats = { earned:0, play:0, perfect:0, orders:0 };
     if(!d.promo || typeof d.promo !== 'object') d.promo = {};
@@ -2462,6 +2619,170 @@
     return d;
   })();
   function saveProfile(){ saveJSON(KEY_PROFILE, profile); }
+
+  function nyWindow(){
+    const now = new Date();
+    const year = now.getFullYear();
+    const start = new Date(year, 11, 15, 0, 0, 0, 0);
+    const end = new Date(year, 11, 31, 23, 59, 59, 999);
+    const active = now >= start && now <= end;
+    const before = now < start;
+    let day = 0, daysLeft = 0;
+    if(active){
+      const today = new Date(year, 11, now.getDate()).getTime();
+      day = Math.floor((today - start.getTime()) / 86400000) + 1;
+      daysLeft = Math.max(1, Math.ceil((end.getTime() - now.getTime()) / 86400000));
+    }
+    return { year, now, start, end, active, before, after: now > end, day, daysLeft };
+  }
+  function ensureNy(){
+    const w = nyWindow();
+    if(!profile.ny || typeof profile.ny !== 'object' || profile.ny.year !== w.year){
+      profile.ny = { year:w.year, points:0, day:'', ids:[], progress:{}, claimed:{}, rewards:{} };
+      saveProfile();
+    }
+    const n = profile.ny;
+    n.points = Math.max(0, Math.floor(Number(n.points) || 0));
+    if(!n.progress || typeof n.progress !== 'object') n.progress = {};
+    if(!n.claimed || typeof n.claimed !== 'object') n.claimed = {};
+    if(!n.rewards || typeof n.rewards !== 'object') n.rewards = {};
+    if(!Array.isArray(n.ids)) n.ids = [];
+    if(w.active){
+      const k = todayKey();
+      if(n.day !== k){
+        n.day = k;
+        n.ids = pickNyTasks(k);
+        n.progress = {};
+        n.claimed = {};
+        saveProfile();
+      }
+      NY_TASKS = tasksByIds(n.ids);
+    } else {
+      NY_TASKS = [];
+    }
+    return n;
+  }
+  function nyAdd(key, amount){
+    if(!xmasOn() || !nyWindow().active) return;
+    const n = ensureNy();
+    n.progress[key] = (n.progress[key] || 0) + amount;
+    saveProfile();
+  }
+  function nyMax(key, value){
+    if(!xmasOn() || !nyWindow().active) return;
+    const n = ensureNy();
+    if(value > (n.progress[key] || 0)){ n.progress[key] = value; saveProfile(); }
+  }
+  function nyReadyCount(){
+    const w = nyWindow();
+    if(!w.active) return 0;
+    const n = ensureNy();
+    let c = 0;
+    for(let i = 0; i < NY_TASKS.length; i++){
+      const t = NY_TASKS[i];
+      if(!n.claimed[t.id] && (n.progress[t.key] || 0) >= t.target) c++;
+    }
+    for(let i = 0; i < NY_REWARDS.length; i++){
+      if(!n.rewards[i] && n.points >= NY_REWARDS[i].p) c++;
+    }
+    return c;
+  }
+  function nyClaimTask(id){
+    if(!nyWindow().active) return;
+    const n = ensureNy();
+    const t = NY_TASKS.filter(x => x.id === id)[0];
+    if(!t || n.claimed[id] || (n.progress[t.key] || 0) < t.target) return;
+    n.claimed[id] = 1;
+    n.points++;
+    profile.coins += t.reward;
+    saveProfile();
+    sfxCoin(); tone(880, .08, 'triangle', .05); tone(1320, .11, 'sine', .04, .06);
+    renderNy(); updateHUD(); updateMenuBadges();
+    showToast('Задание пасса', '+1 очко · +' + t.reward + ' монет');
+  }
+  function nyClaimReward(idx){
+    const n = ensureNy();
+    const r = NY_REWARDS[idx];
+    if(!r || n.rewards[idx] || n.points < r.p) return;
+    n.rewards[idx] = 1;
+    if(r.coins) profile.coins += r.coins;
+    if(r.grant){
+      for(const k in r.grant){
+        profile.promo.boosts.grant[k] = (profile.promo.boosts.grant[k] || 0) + r.grant[k];
+      }
+    }
+    if(r.mult){
+      profile.promo.boosts.coinMult = Math.max(profile.promo.boosts.coinMult || 1, r.mult);
+      profile.promo.boosts.coinShifts = Math.max(profile.promo.boosts.coinShifts || 0, 1);
+    }
+    saveProfile();
+    sfxCoin(); tone(720, .09, 'triangle', .05); tone(1080, .14, 'sine', .045, .07);
+    renderNy(); updateHUD(); updateMenuBadges();
+    showToast('Награда пасса', r.name);
+  }
+  function renderNy(){
+    const w = nyWindow();
+    const n = ensureNy();
+    const pts = n.points || 0;
+    el.nyPoints.textContent = pts;
+    if(w.active){
+      el.nyStatus.textContent = 'День ' + w.day + ' из 17';
+      el.nyTimer.textContent = 'До конца: ' + w.daysLeft + ' дн.';
+    } else if(w.before){
+      const d = Math.max(1, Math.ceil((w.start.getTime() - w.now.getTime()) / 86400000));
+      el.nyStatus.textContent = 'Старт 15 декабря';
+      el.nyTimer.textContent = 'Через ' + d + ' дн.';
+    } else {
+      el.nyStatus.textContent = 'Пасс завершён';
+      el.nyTimer.textContent = 'До встречи в следующем декабре';
+    }
+    const maxP = NY_REWARDS[NY_REWARDS.length - 1].p;
+    el.nyBarFill.style.width = Math.min(100, Math.round(pts / maxP * 100)) + '%';
+    el.nyDayLabel.textContent = w.active ? ('День ' + w.day + '/17') : '';
+    let th = '';
+    if(w.active){
+      for(let i = 0; i < NY_TASKS.length; i++){
+        const t = NY_TASKS[i];
+        const val = Math.min(t.target, n.progress[t.key] || 0);
+        const done = val >= t.target;
+        const claimed = !!n.claimed[t.id];
+        const pct = Math.max(0, Math.min(100, Math.round(val / t.target * 100)));
+        th += '<div class="task' + (done ? ' done' : '') + '">' +
+          '<div class="ti"><b>' + t.name + '</b><span>' + val + '/' + t.target + ' · +1 очко · +' + t.reward + ' монет</span>' +
+            '<div class="bar"><i style="width:' + pct + '%"></i></div></div>' +
+          '<button class="claim' + (done && !claimed ? ' ready' : '') + '" type="button" data-ny-task="' + t.id + '"' +
+            (done && !claimed ? '' : ' disabled') + '>' + (claimed ? 'Готово' : (done ? 'Забрать' : '+1')) + '</button>' +
+        '</div>';
+      }
+    } else {
+      th = '<div class="nyLocked">' + (w.before ? 'Ежедневные задания появятся 15 декабря.' : 'Сезон завершён — задания больше не выдаются.') + '</div>';
+    }
+    el.nyTaskList.innerHTML = th;
+    const tb = el.nyTaskList.querySelectorAll('[data-ny-task]');
+    for(let i = 0; i < tb.length; i++) tb[i].addEventListener('click', () => nyClaimTask(tb[i].dataset.nyTask));
+    let rh = '';
+    for(let i = 0; i < NY_REWARDS.length; i++){
+      const r = NY_REWARDS[i];
+      const claimed = !!n.rewards[i];
+      const can = pts >= r.p;
+      rh += '<div class="nyReward' + (claimed ? ' done' : (can ? ' ready' : '')) + '">' +
+        '<div class="nyRwNo">' + (i + 1) + '</div>' +
+        '<div class="nyRwInfo"><b>' + r.name + '</b><span>' + r.p + ' очков пасса</span></div>' +
+        '<button class="claim' + (can && !claimed ? ' ready' : '') + '" type="button" data-ny-reward="' + i + '"' +
+          (can && !claimed ? '' : ' disabled') + '>' + (claimed ? 'Готово' : (can ? 'Забрать' : r.p + ' очк.')) + '</button>' +
+      '</div>';
+    }
+    el.nyTrack.innerHTML = rh;
+    const rb = el.nyTrack.querySelectorAll('[data-ny-reward]');
+    for(let i = 0; i < rb.length; i++) rb[i].addEventListener('click', () => nyClaimReward(Number(rb[i].dataset.nyReward)));
+    updateMenuBadges();
+  }
+  function openNy(){
+    if(S.running || !xmasOn()) return;
+    hideAllScreens();
+    renderNy();
+    el.nyScreen.classList.remove('hidden');
+  }
 
   /* ---------------- daily helpers ---------------- */
   function todayKey(){
@@ -2493,11 +2814,13 @@
   function dailyAdd(key, amount){
     const d = ensureDaily();
     d.progress[key] = (d.progress[key] || 0) + amount;
+    nyAdd(key, amount);
     saveProfile();
   }
   function dailyMax(key, value){
     const d = ensureDaily();
     if(value > (d.progress[key] || 0)){ d.progress[key] = value; saveProfile(); }
+    nyMax(key, value);
   }
   function dailyClaimedCount(){
     const d = ensureDaily();
@@ -2640,9 +2963,9 @@
 
   const muted = { v: loadJSON(KEY_MUTED, false) === true || loadJSON(KEY_MUTED, '0') === '1' };
 
-  const XMAS_TRACKS = ['./Xmas/jingle-bells-calm.mp3', './Xmas/jingle-bells-full.ogg'];
+  const XMAS_TRACKS = ['./Xmas/jingle-bells-calm.mp3'];
   const xmasAudio = { music:null, bell:null, idx:0 };
-  function xmasOn(){ return profile.xmas === true; }
+  function xmasOn(){ return new Date().getMonth() === 11; }
   function xmasTrackUrl(){ return XMAS_TRACKS[xmasAudio.idx % XMAS_TRACKS.length]; }
   function xmasNextTrack(){
     try{
@@ -3079,6 +3402,7 @@
     bacon:     { wf:0.945, h:7,  wob:.020, freq:10, side:['#9c2b22','#7e1d16','#4f0f0b'], top:['#b94b3e','#92251c','#5e1410'] },
     pickle:    { wf:0.89,  h:8,  wob:.030, freq:12, side:['#76b544','#518f2a','#2f5f16'], top:['#ade078','#6fb13f','#3f731f'] },
     sauce:     { wf:0.93,  h:6,  wob:.048, freq:10, side:['#e94f27','#c33416','#7f1c06'], top:['#ff9260','#e8482a','#a72b10'] },
+    bbq:       { wf:0.94,  h:6,  wob:.040, freq:10, side:['#8a3b12','#632207','#2f0d03'], top:['#cf7430','#934216','#571f07'] },
     egg:       { wf:0.95,  h:7,  wob:.014, freq:8,  side:['#fff8ea','#f6e7cd','#dcc39d'], top:['#fffdf6','#fdf1dc','#e9d6b4'] },
     jalapeno:  { wf:0.86,  h:6,  wob:.040, freq:13, side:['#6fa036','#54842a','#31561a'], top:['#9acb5c','#6da23a','#487722'] },
     snow:      { wf:0.78,  h:8,  wob:.012, freq:7,  side:['#ffffff','#dff2ff','#a9d8f5'], top:['#ffffff','#f2fbff','#c7e7fb'] },
@@ -3089,7 +3413,7 @@
   const SESAME = [[-.60,-.26],[-.37,-.45],[-.11,-.53],[.16,-.47],[.42,-.31],[-.72,.00],[-.48,-.10],[-.22,-.17],[.04,-.13],[.30,-.02],[.57,.12],[-.57,.26],[-.30,.34],[-.03,.38],[.24,.31],[.50,.17],[.67,-.06]];
   const DRIPS = [[-.62,1.35,.095],[-.2,1.9,.12],[.28,1.55,.11],[.66,1.05,.085]];
   const DET = (() => {
-    const r1 = rng(7), patty = [], tomato = [], pickle = [], sauce = [], jal = [];
+    const r1 = rng(7), patty = [], tomato = [], pickle = [], sauce = [], bbq = [], jal = [];
     for(let i = 0; i < 36; i++){ const a = r1()*TAU, rr = Math.sqrt(r1())*.94; patty.push([a, rr, r1()]); }
     const r2 = rng(7);
     for(let i = 0; i < 10; i++) tomato.push([r2()*TAU, .55 + r2()*.32]);
@@ -3097,9 +3421,11 @@
     for(let i = 0; i < 18; i++){ const a = r3()*TAU, rr = Math.sqrt(r3())*.9; pickle.push([a, rr, r3()*.02]); }
     const r4 = rng(7);
     for(let i = 0; i < 14; i++) sauce.push([r4()*TAU, .55 + r4()*.4]);
+    const r6 = rng(19);
+    for(let i = 0; i < 12; i++){ const a = r6()*TAU, rr = Math.sqrt(r6())*.86; bbq.push([a, rr, r6()]); }
     const r5 = rng(11);
     for(let i = 0; i < 9; i++){ jal.push([r5()*TAU, .25 + r5()*.6, r5()*TAU]); }
-    return { patty, tomato, pickle, sauce, jal };
+    return { patty, tomato, pickle, sauce, bbq, jal };
   })();
 
   const ST = { layers: [], sides: [], sideT: {}, serveT: 0, serveDur: 460 };
@@ -3317,6 +3643,16 @@
         const d = DET.sauce[i];
         ctx.beginPath(); ctx.arc(cx + Math.cos(d[0])*rx*d[1], cy + Math.sin(d[0])*ry*d[1], 1 + rx*.012, 0, TAU); ctx.fill();
       }
+    } else if(id === 'bbq'){
+      ctx.fillStyle = 'rgba(255,199,122,.30)';
+      ctx.beginPath(); ctx.ellipse(cx - rx*.24, cy - ry*.16, rx*.31, ry*.44, -.24, 0, TAU); ctx.fill();
+      ctx.fillStyle = 'rgba(255,225,170,.16)';
+      ctx.beginPath(); ctx.ellipse(cx + rx*.28, cy + ry*.04, rx*.15, ry*.22, .30, 0, TAU); ctx.fill();
+      for(let i = 0; i < DET.bbq.length; i++){
+        const d = DET.bbq[i];
+        ctx.fillStyle = d[2] > .55 ? 'rgba(58,17,4,.30)' : 'rgba(255,228,175,.26)';
+        ctx.beginPath(); ctx.arc(cx + Math.cos(d[0])*rx*d[1], cy + Math.sin(d[0])*ry*d[1], Math.max(1, rx*(.008 + d[2]*.010)), 0, TAU); ctx.fill();
+      }
     } else if(id === 'egg'){
       ctx.fillStyle = 'rgba(255,205,95,.18)';
       ctx.beginPath(); ctx.ellipse(cx, cy, rx*.46, ry*.46, 0, 0, TAU); ctx.fill();
@@ -3474,6 +3810,7 @@
     bacon:     { dur:680, fall:.62, drop:.78,  squash:.10, sizzle:true, wobble:true, flip:true, flipAmt:.50, tilt:.34, drift:.18, stretch:.12, jelly:.060 },
     pickle:    { dur:470, fall:.56, drop:.60,  squash:.15, bounce:true, bounces:3, bounceH:.30, stretch:.08, jelly:.030 },
     sauce:     { dur:720, fall:.55, drop:.44,  squash:.05, drizzle:true, drift:.14, splash:true, stretch:.16, jelly:.030 },
+    bbq:       { dur:760, fall:.55, drop:.42,  squash:.05, drizzle:true, drift:.12, splash:true, stretch:.15, jelly:.026 },
     egg:       { dur:680, fall:.58, drop:.96,  squash:.08, splat:true, drift:.06, splash:true, stretch:.08 },
     jalapeno:  { dur:580, fall:.58, drop:.70,  squash:.13, spin:1.70, drift:.16, splash:true, bounce:true, bounces:2, bounceH:.26, stretch:.12, jelly:.030 }
   };
@@ -3486,7 +3823,8 @@
     return n1 * (p -= 2.625/d1) * p + .984375;
   }
 
-  function sauceDrizzle(p, rx, ry, phase){
+  function sauceDrizzle(p, rx, ry, phase, id){
+    const dark = id === 'bbq';
     const prog = clamp(easeOutCubic(p), 0, 1);
     const x0 = -rx * .86, x1 = rx * .86;
     const amp = ry * .42, waves = 2.6, ph = phase * TAU;
@@ -3506,15 +3844,21 @@
     ctx.save();
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     trace(prog);
-    ctx.strokeStyle = 'rgba(112,24,8,.4)';
+    ctx.strokeStyle = dark ? 'rgba(42,13,3,.46)' : 'rgba(112,24,8,.4)';
     ctx.lineWidth = w + Math.max(2, rx * .022);
     ctx.stroke();
     trace(prog);
-    const g = cgrad('sauce|' + Math.round(rx*4) + '|' + Math.round(ry*4), () => {
+    const g = cgrad((dark ? 'bbq' : 'sauce') + '|' + Math.round(rx*4) + '|' + Math.round(ry*4), () => {
       const gg = ctx.createLinearGradient(0, -ry, 0, ry);
-      gg.addColorStop(0, '#ff7a4a');
-      gg.addColorStop(.5, '#e5401f');
-      gg.addColorStop(1, '#b92d12');
+      if(dark){
+        gg.addColorStop(0, '#dc8a45');
+        gg.addColorStop(.5, '#a4491a');
+        gg.addColorStop(1, '#5c2208');
+      } else {
+        gg.addColorStop(0, '#ff7a4a');
+        gg.addColorStop(.5, '#e5401f');
+        gg.addColorStop(1, '#b92d12');
+      }
       return gg;
     });
     ctx.strokeStyle = g;
@@ -3523,14 +3867,14 @@
     ctx.save();
     ctx.translate(0, -w * .2);
     trace(prog);
-    ctx.strokeStyle = 'rgba(255,214,180,.5)';
+    ctx.strokeStyle = dark ? 'rgba(255,214,170,.34)' : 'rgba(255,214,180,.5)';
     ctx.lineWidth = Math.max(1, w * .22);
     ctx.stroke();
     ctx.restore();
     const e = point(prog);
-    ctx.fillStyle = '#ff6a3a';
+    ctx.fillStyle = dark ? '#b75b25' : '#ff6a3a';
     ctx.beginPath(); ctx.arc(e[0], e[1], w * .62, 0, TAU); ctx.fill();
-    ctx.fillStyle = 'rgba(255,225,195,.7)';
+    ctx.fillStyle = dark ? 'rgba(255,225,180,.5)' : 'rgba(255,225,195,.7)';
     ctx.beginPath(); ctx.arc(e[0] - w*.12, e[1] - w*.12, Math.max(1, w * .2), 0, TAU); ctx.fill();
     ctx.restore();
   }
@@ -3631,6 +3975,7 @@
         const y = h * .5 + vy * q + rx * 2.3 * q * q;
         const r = Math.max(1, rx * (.020 + .013 * (i % 3)) * (1 - q * .75));
         if(id === 'sauce') ctx.fillStyle = 'rgba(212,52,24,' + (.72 * fade) + ')';
+        else if(id === 'bbq') ctx.fillStyle = 'rgba(128,62,22,' + (.72 * fade) + ')';
         else if(id === 'tomato') ctx.fillStyle = 'rgba(255,120,95,' + (.6 * fade) + ')';
         else if(id === 'pickle' || id === 'jalapeno' || id === 'lettuce') ctx.fillStyle = 'rgba(190,235,130,' + (.6 * fade) + ')';
         else if(id === 'egg') ctx.fillStyle = 'rgba(255,252,240,' + (.72 * fade) + ')';
@@ -3842,7 +4187,7 @@
 
     if(id === 'cheese') cheeseDrips(0, 0, rxT, ryT, h, A && A.melt ? easeOutCubic(clamp((part.now - part.born) / (A.dur + (A.hold || 0)), 0, 1)) : 1, phase);
     if(id === 'bun_top') bunCrown(0, 0, rxT, ryT);
-    if(A && A.drizzle && p < 1) sauceDrizzle(p, rxT, ryT, phase);
+    if(A && A.drizzle && p < 1) sauceDrizzle(p, rxT, ryT, phase, id);
     if(A && A.sizzle && p < 1) sizzleFx(p, rx, ry, h, phase);
     if(A && A.melt && p < 1) meltSheen(p, rxT, ryT);
 
@@ -4190,7 +4535,11 @@
       if(serveP >= 1){ ST.serveT = 0; ST.layers.length = 0; ST.sides.length = 0; ST.sideT = {}; }
     }
     if(alpha <= .02) return;
-    const hasFilling = ST.layers.some(L => L.id !== 'bun_bottom' && L.id !== 'bun_top');
+    let hasFilling = false;
+    for(let i = 0; i < ST.layers.length; i++){
+      const id = ST.layers[i].id;
+      if(id !== 'bun_bottom' && id !== 'bun_top'){ hasFilling = true; break; }
+    }
 
     ctx.save();
     ctx.globalAlpha = alpha;
@@ -4240,12 +4589,27 @@
   }
 
   let lastDrawT = 0;
+  let drawCost = 0;
+  let optScale = 1;
+  let slowFrames = 0;
   function frame(now){
     rafId = 0;
-    const gap = 0;
+    if(optPlus() && (!S.running || S.paused)) return;
+    const gap = optPlus() ? (drawCost > 13 ? 1000 / 60 : drawCost > 8 ? 1000 / 90 : drawCost > 6 ? 1000 / 120 : 1000 / 144) : 0;
     if(!gap || now - lastDrawT >= gap){
       lastDrawT = now;
+      const t0 = performance.now();
       try{ draw(now); }catch(e){}
+      drawCost = drawCost * .8 + (performance.now() - t0) * .2;
+      if(optPlus()){
+        if(drawCost > 8.5) slowFrames++;
+        else slowFrames = Math.max(0, slowFrames - 2);
+        if(slowFrames > 75 && optScale > 0.76){
+          optScale = Math.max(0.75, optScale - 0.25);
+          slowFrames = 0;
+          setTimeout(() => { try{ drawCost = 0; resizeCanvas(); }catch(e){} }, 0);
+        }
+      }
     }
     let busy = now < drawUntil || ST.serveT > 0;
     if(!busy){
@@ -4260,7 +4624,7 @@
     if(busy) rafId = requestAnimationFrame(frame);
   }
   function requestDraw(ms){
-    drawUntil = performance.now() + (ms || 900);
+    drawUntil = performance.now() + (ms || (optPlus() ? 520 : 900));
     if(!rafId) rafId = requestAnimationFrame(frame);
   }
 
@@ -4272,7 +4636,7 @@
   function resizeCanvas(){
     if(!cv || !ctx) return;
     const r = cv.getBoundingClientRect();
-    DPR = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+    DPR = Math.max(1, Math.min(2, Math.max(1, window.devicePixelRatio || 1)) * optScale);
     CW = Math.max(1, r.width);
     CH = Math.max(1, r.height);
     cv.width = Math.round(CW * DPR);
@@ -4330,7 +4694,7 @@
     GRAD_CACHE.delete(ctx);
     try{
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, r.width, r.height);
+        ctx.clearRect(0, 0, r.width, r.height);
 
       const hw = r.width, hh = r.height;
       const unit = Math.max(88, Math.min(hw * .74, hh * .96, 200));
@@ -4739,16 +5103,17 @@
       const maxL = Math.max(c.minLayers, c.maxLayers);
       const len = minL + Math.floor(Math.random() * (maxL - minL + 1));
       const list = [];
-      let patties = 0, sauces = 0, guard = 0;
+      let patties = 0, sauces = 0, bbqs = 0, guard = 0;
       while(list.length < len && guard++ < 240){
         const pick = allowed[Math.floor(Math.random() * allowed.length)];
         if(pick === 'patty'){ if(patties >= c.maxPatties) continue; patties++; }
         if(pick === 'sauce'){ if(sauces >= c.maxSauce) continue; sauces++; }
-        if(list.length && list[list.length - 1] === pick && (pick === 'patty' || pick === 'sauce')) continue;
+        if(pick === 'bbq'){ if(c.maxSauce === 0 || bbqs >= 1) continue; bbqs++; }
+        if(list.length && list[list.length - 1] === pick && (pick === 'patty' || isSauceId(pick))) continue;
         list.push(pick);
       }
       if(!list.length){
-        const alt = allowed.find(function(x){ return !(x === 'patty' && c.maxPatties === 0) && !(x === 'sauce' && c.maxSauce === 0); });
+        const alt = allowed.find(function(x){ return !(x === 'patty' && c.maxPatties === 0) && !(isSauceId(x) && c.maxSauce === 0); });
         list.push(alt || 'cheese');
       }
       if(Math.random() * 100 < c.sideOnlyChance && c.maxSides > 0){
@@ -4774,13 +5139,14 @@
     let len = minLen + Math.floor(Math.random() * (maxLen - minLen + 1));
     if(cd.kid) len = Math.min(len, 2);
     if(cd.vip) len = Math.max(len, Math.min(maxLen, 4));
-    const list = Math.random() < .25 ? ['sauce', 'patty'] : ['patty'];
+    const list = Math.random() < .25 ? [Math.random() < .5 ? 'sauce' : 'bbq', 'patty'] : ['patty'];
     let guard = 0;
     while(list.length < len && guard++ < 90){
       const pick = FILLINGS[Math.floor(Math.random() * FILLINGS.length)];
       const patties = list.filter(x => x === 'patty').length;
       if(pick === 'patty' && patties >= pattyCap) continue;
       if(pick === 'sauce' && list.includes('sauce')) continue;
+      if(pick === 'bbq' && list.includes('bbq')) continue;
       if(list[list.length-1] === pick && list[list.length-2] === pick) continue;
       list.push(pick);
     }
@@ -4910,6 +5276,7 @@
   }
   function cntText(n){ return isFinite(n) ? n : '∞'; }
   let lastLivesKind = '', lastLivesVal = null, lastClock = null;
+  let lastBarHidden = null, lastBarWidth = '', lastBarWarn = null;
   function paintLives(){
     const training = isTraining() && S.running && !S.sandbox && !S.campaign;
     const timed = S.running && MODES[S.mode] && MODES[S.mode].timed && !S.sandbox && !S.campaign && !training;
@@ -4917,14 +5284,17 @@
     const k = el.lives.previousElementSibling;
     if(kind !== lastLivesKind){
       lastLivesKind = kind; lastLivesVal = null; lastClock = null;
+      lastBarHidden = null; lastBarWidth = ''; lastBarWarn = null;
       if(k) k.textContent = training ? 'Тренировка' : (timed ? 'Время' : 'Клиенты');
     }
     if(el.runTimeBar){
-      el.runTimeBar.hidden = !timed;
+      if(lastBarHidden !== timed){ lastBarHidden = timed; el.runTimeBar.hidden = !timed; }
       if(timed){
         const total = MODES[S.mode].timed || 60;
-        el.runTimeFill.style.transform = 'scaleX(' + clamp(S.timeLeft / total, 0, 1).toFixed(4) + ')';
-        el.runTimeBar.classList.toggle('warn', S.timeLeft <= 10);
+        const w = clamp(S.timeLeft / total, 0, 1).toFixed(4);
+        if(w !== lastBarWidth){ lastBarWidth = w; el.runTimeFill.style.transform = 'scaleX(' + w + ')'; }
+        const warn = S.timeLeft <= 10;
+        if(warn !== lastBarWarn){ lastBarWarn = warn; el.runTimeBar.classList.toggle('warn', warn); }
       }
     }
     if(timed){
@@ -4943,18 +5313,21 @@
       el.lives.classList.toggle('danger', S.lives <= 1);
     }
   }
+  let lastPwr = { freeze:null, hint:null, skip:null };
   function updatePowers(){
-    el.freezeCnt.textContent = cntText(S.freezes);
-    el.hintCnt.textContent = cntText(S.hints);
-    el.skipCnt.textContent = cntText(S.skips);
-    el.freezeBtn.classList.toggle('empty', S.freezes <= 0);
-    el.hintBtn.classList.toggle('empty', S.hints <= 0);
-    el.skipBtn.classList.toggle('empty', S.skips <= 0);
+    const f = cntText(S.freezes), h = cntText(S.hints), s = cntText(S.skips);
+    if(f !== lastPwr.freeze){ lastPwr.freeze = f; el.freezeCnt.textContent = f; }
+    if(h !== lastPwr.hint){ lastPwr.hint = h; el.hintCnt.textContent = h; }
+    if(s !== lastPwr.skip){ lastPwr.skip = s; el.skipCnt.textContent = s; }
+    if(lastPwr.freezeEmpty !== (S.freezes <= 0)){ lastPwr.freezeEmpty = S.freezes <= 0; el.freezeBtn.classList.toggle('empty', S.freezes <= 0); }
+    if(lastPwr.hintEmpty !== (S.hints <= 0)){ lastPwr.hintEmpty = S.hints <= 0; el.hintBtn.classList.toggle('empty', S.hints <= 0); }
+    if(lastPwr.skipEmpty !== (S.skips <= 0)){ lastPwr.skipEmpty = S.skips <= 0; el.skipBtn.classList.toggle('empty', S.skips <= 0); }
   }
   let lastPat = 2, lastPatAt = 0, frozenNow = false;
   function updatePatience(){
     const p = clamp(S.patience, 0, 1);
-    const w = Math.max(.001, Math.round(p * 1000) / 1000);
+    const step = optHard() ? 500 : 1000;
+    const w = Math.max(.001, Math.round(p * step) / step);
     const nowT = performance.now();
     if(w !== lastPat){
       lastPat = w; lastPatAt = nowT;
@@ -5033,13 +5406,26 @@
     moodNow = ''; moodHoldUntil = 0;
     setMood('happy');
   }
+  const FX_POOL = { float:[], puff:[] };
+  function fxNode(kind, tag, cls, html){
+    const n = FX_POOL[kind].pop() || document.createElement(tag);
+    n.className = '';
+    n.style.cssText = '';
+    if(html !== undefined) n.innerHTML = html;
+    n.className = cls;
+    return n;
+  }
+  function fxRelease(kind, n, ms){
+    setTimeout(() => {
+      n.remove();
+      if(FX_POOL[kind].length < 24) FX_POOL[kind].push(n);
+    }, ms);
+  }
   function showFloat(text, bad, sub){
     if(S.sandbox && !sbCfg().floaters) return;
-    const f = document.createElement('div');
-    f.className = 'float' + (bad ? ' bad' : '');
-    f.innerHTML = text + (sub ? '<small>' + sub + '</small>' : '');
+    const f = fxNode('float', 'div', 'float' + (bad ? ' bad' : ''), text + (sub ? '<small>' + sub + '</small>' : ''));
     el.workbench.appendChild(f);
-    setTimeout(() => f.remove(), 1150);
+    fxRelease('float', f, 1150);
   }
   function showToast(title, sub){
     el.toast.innerHTML = `<b>${title}</b><small>${sub || ''}</small>`;
@@ -5049,18 +5435,19 @@
   }
   function puffs(n, gold){
     if(S.sandbox && !sbCfg().particles) return;
+    const frag = document.createDocumentFragment();
     for(let i = 0; i < n; i++){
-      const p = document.createElement('i');
-      p.className = 'puff' + (gold ? ' gold' : '');
+      const p = fxNode('puff', 'i', 'puff' + (gold ? ' gold' : ''));
       const size = 10 + Math.random() * 16;
       p.style.width = p.style.height = size + 'px';
       p.style.left = (38 + Math.random() * 30) + '%';
       p.style.bottom = (52 + Math.random() * 30) + 'px';
       p.style.setProperty('--drift', (Math.random() * 40 - 20).toFixed(0) + 'px');
       p.style.animationDelay = (Math.random() * .12) + 's';
-      el.workbench.appendChild(p);
-      setTimeout(() => p.remove(), 1500);
+      frag.appendChild(p);
+      fxRelease('puff', p, 1500);
     }
+    el.workbench.appendChild(frag);
   }
   function renderScores(node, list){
     if(!list.length){
@@ -5351,7 +5738,7 @@
 
   /* ---------------- menu screens: campaign / kitchen / daily ---------------- */
   let campIdx = 0;
-  const SCREEN_KEYS = ['startScreen','overScreen','pauseScreen','perkScreen','campaignScreen','kitchenScreen','dailyScreen','settingsScreen','achScreen','adminScreen','campResultScreen','sandboxScreen','sandboxSettingsScreen','skinScreen','petScreen','prestigeScreen','wheelScreen','promoScreen'];
+  const SCREEN_KEYS = ['startScreen','overScreen','pauseScreen','perkScreen','campaignScreen','kitchenScreen','dailyScreen','nyScreen','settingsScreen','achScreen','adminScreen','campResultScreen','sandboxScreen','sandboxSettingsScreen','skinScreen','petScreen','prestigeScreen','wheelScreen','promoScreen'];
 
   function hideAllScreens(){
     for(let i = 0; i < SCREEN_KEYS.length; i++) el[SCREEN_KEYS[i]].classList.add('hidden');
@@ -5376,6 +5763,19 @@
     if(el.dailyDot){
       el.dailyDot.hidden = !hot;
       el.dailyDot.textContent = String(ready + (bonus ? 1 : 0));
+    }
+    if(el.nyBtn){
+      const showNy = xmasOn();
+      el.nyBtn.hidden = !showNy;
+      if(showNy){
+        const nw = nyWindow();
+        const nr = nyReadyCount();
+        const np = profile.ny ? (profile.ny.points || 0) : 0;
+        el.nyBtn.classList.toggle('ready', nr > 0);
+        el.nyBtn.classList.toggle('alert', nr > 0);
+        el.nyNav.textContent = nw.active ? (np + ' очк.') : (nw.before ? 'с 15.12' : 'завершён');
+        if(el.nyDot){ el.nyDot.hidden = nr <= 0; el.nyDot.textContent = String(nr); }
+      }
     }
     if(el.sandboxCount) el.sandboxCount.textContent = profile.recipes.length + ' рец.';
     el.sandboxBtn.classList.toggle('locked', !sandboxUnlocked());
@@ -6426,23 +6826,33 @@
 
   /* -------- settings -------- */
   let settingsFromGame = false;
-  function optHard(){ return profile.opt === true; }
+  function optHard(){ try{ return profile.opt === true; }catch(e){ return false; } }
+  function optPlus(){ try{ return optHard() && profile.optPlus === true; }catch(e){ return false; } }
   function applyOpt(){
     try{ document.documentElement.classList.toggle('optHard', optHard()); }catch(e){}
+    try{ document.documentElement.classList.toggle('optPlus', optPlus()); }catch(e){}
+    if(!optPlus()){ optScale = 1; slowFrames = 0; drawCost = 0; }
+    try{ buildSnow(); }catch(e){}
     try{ relayout(); }catch(e){}
+    try{ paintSettings(); }catch(e){}
   }
   function toggleOpt(){
     profile.opt = !optHard();
     saveProfile();
-    paintSettings();
+    applyOpt();
+  }
+  function toggleOptPlus(){
+    if(!optHard()) return;
+    profile.optPlus = !optPlus();
+    saveProfile();
     applyOpt();
   }
   function buildSnow(){
     try{
       const layer = document.getElementById('snowLayer');
-      if(!layer || layer.childElementCount) return;
+      if(!layer) return;
       let h = '';
-      for(let i = 0; i < 42; i++){
+      for(let i = 0; i < (optHard() ? 12 : 42); i++){
         const x = (i * 37) % 100, s = 2 + (i % 5) * 1.4, d = 7 + (i % 7) * 1.1;
         const delay = -(i % 13) * .63, drift = ((i % 2) ? -1 : 1) * (20 + (i % 5) * 12), o = .45 + (i % 5) * .11;
         h += '<i class="flake" style="--x:' + x + '%;--s:' + s + 'px;--d:' + d + 's;--delay:' + delay + 's;--drift:' + drift + 'px;--o:' + o.toFixed(2) + '"></i>';
@@ -6459,30 +6869,43 @@
       if(xmasOn()) stopMusic(); else if(musicEnabled() && !muted.v) startMusic(true);
     }catch(e){}
   }
-  function toggleXmas(){
-    profile.xmas = !xmasOn();
-    saveProfile();
-    paintSettings();
-    applyXmas();
-    renderPalette();
-    if(profile.xmas) xmasBell();
-  }
   function paintSettings(){
     const vol = Math.round(sfxGain() * 100);
     el.setSound.classList.toggle('on', !muted.v);
     el.setSound.setAttribute('aria-checked', String(!muted.v));
     el.setVol.value = String(vol);
     el.setVolVal.textContent = vol + '%';
+    el.setVol.style.setProperty('--vol', vol + '%');
     el.setVibro.classList.toggle('on', !!profile.vibro);
     el.setVibro.setAttribute('aria-checked', String(!!profile.vibro));
     el.setMusic.classList.toggle('on', musicEnabled());
     el.setMusic.setAttribute('aria-checked', String(musicEnabled()));
     el.setOpt.classList.toggle('on', optHard());
     el.setOpt.setAttribute('aria-checked', String(optHard()));
-    el.setXmas.classList.toggle('on', xmasOn());
-    el.setXmas.setAttribute('aria-checked', String(xmasOn()));
+    el.optPlusRow.classList.toggle('hidden', !optHard());
+    el.setOptPlus.classList.toggle('on', optPlus());
+    el.setOptPlus.setAttribute('aria-checked', String(optPlus()));
     if(el.xmasCredit) el.xmasCredit.classList.toggle('hidden', !xmasOn());
     el.resetConfirm.classList.add('hidden');
+    paintQuickSettings();
+  }
+  function paintQuickSettings(){
+    if(!el.qSetSound) return;
+    const vol = Math.round(sfxGain() * 100);
+    el.qSetSound.classList.toggle('on', !muted.v);
+    el.qSetSound.setAttribute('aria-checked', String(!muted.v));
+    el.qSetMusic.classList.toggle('on', musicEnabled());
+    el.qSetMusic.setAttribute('aria-checked', String(musicEnabled()));
+    el.qSetVibro.classList.toggle('on', !!profile.vibro);
+    el.qSetVibro.setAttribute('aria-checked', String(!!profile.vibro));
+    el.qSetOpt.classList.toggle('on', optHard());
+    el.qSetOpt.setAttribute('aria-checked', String(optHard()));
+    el.qSetOptPlus.classList.toggle('hidden', !optHard());
+    el.qSetOptPlus.classList.toggle('on', optPlus());
+    el.qSetOptPlus.setAttribute('aria-checked', String(optPlus()));
+    el.qSetVol.value = String(vol);
+    el.qSetVolVal.textContent = vol + '%';
+    el.qSetVol.style.setProperty('--vol', vol + '%');
   }
   function openSettings(){
     settingsFromGame = S.running;
@@ -6522,6 +6945,10 @@
     saveProfile();
     const pct = Math.round(profile.sfxVol * 100);
     el.setVolVal.textContent = pct + '%';
+    el.setVol.style.setProperty('--vol', pct + '%');
+    el.qSetVol.value = String(pct);
+    el.qSetVolVal.textContent = pct + '%';
+    el.qSetVol.style.setProperty('--vol', pct + '%');
     if(profile.sfxVol > 0) initAudio();
     if(music.on && music.gain && ac){
       const p = music.gain.gain, now = ac.currentTime;
@@ -7125,6 +7552,7 @@
       paintPause();
     } else {
       S.lastT = 0; S.clockT = 0;
+      if(S.running && !S.looping){ S.looping = true; requestAnimationFrame(loop); }
     }
   }
   function paintPause(){
@@ -7254,10 +7682,11 @@
   }
   function loop(t){
     if(!S.running){ S.looping = false; return; }
+    if(S.paused && optPlus()){ S.looping = false; return; }
     advanceGameClock(t);
     requestAnimationFrame(loop);
   }
-  setInterval(() => { if(S.running) advanceGameClock(performance.now()); }, 100);
+  setInterval(() => { if(S.running && !S.paused && !document.hidden) advanceGameClock(performance.now()); }, 100);
 
   document.addEventListener('visibilitychange', () => {
     S.lastT = 0; S.clockT = 0;
@@ -7304,8 +7733,14 @@
   el.setVol.addEventListener('input', ev => setVolume(Number(ev.target.value) / 100));
   el.setVibro.addEventListener('click', toggleVibro);
   el.setOpt.addEventListener('click', toggleOpt);
-  el.setXmas.addEventListener('click', toggleXmas);
+  el.setOptPlus.addEventListener('click', toggleOptPlus);
   el.setMusic.addEventListener('click', toggleMusic);
+  el.qSetSound.addEventListener('click', toggleSoundSetting);
+  el.qSetMusic.addEventListener('click', toggleMusic);
+  el.qSetVibro.addEventListener('click', toggleVibro);
+  el.qSetOpt.addEventListener('click', toggleOpt);
+  el.qSetOptPlus.addEventListener('click', toggleOptPlus);
+  el.qSetVol.addEventListener('input', ev => setVolume(Number(ev.target.value) / 100));
   el.resetBtn.addEventListener('click', askReset);
   el.resetNo.addEventListener('click', () => el.resetConfirm.classList.add('hidden'));
   el.resetYes.addEventListener('click', resetAll);
@@ -7350,6 +7785,8 @@
   el.wheelBtn.addEventListener('click', spinWheel);
   el.dailyBtn.addEventListener('click', openDaily);
   el.dailyBackBtn.addEventListener('click', showMenu);
+  el.nyBtn.addEventListener('click', openNy);
+  el.nyBackBtn.addEventListener('click', showMenu);
   el.promoBtn.addEventListener('click', openPromo);
   el.promoBackBtn.addEventListener('click', showMenu);
   el.promoApply.addEventListener('click', redeemPromo);
@@ -7363,7 +7800,10 @@
   el.doLater.addEventListener('click', closeDailyOffer);
   el.dailyOffer.addEventListener('click', (e) => { if(e.target === el.dailyOffer) closeDailyOffer(); });
   setInterval(() => {
-    try{ tickDailyTimer(); updateMenuBadges(); updateWheelTimerUI(); }catch(e){}
+    try{
+      if(optPlus() && S.running) return;
+      tickDailyTimer(); updateMenuBadges(); updateWheelTimerUI();
+    }catch(e){}
   }, 1000);
   el.sandboxBtn.addEventListener('click', () => {
     if(sandboxUnlocked()){ openSandbox(); return; }
@@ -7383,7 +7823,7 @@
   }
   window.__bmOpenSandboxSettings = openSandboxSettings;
   window.__bmNewYear = {
-    toggle:toggleXmas, isOn:xmasOn,
+    isOn:xmasOn,
     snow:() => (document.getElementById('snowLayer') || { childElementCount:0 }).childElementCount,
     wheel:() => ({ day:profile.wheelSpinDay, spins:profile.wheelSpins, left:wheelLeft() }),
     prestige:() => ({ day:profile.prestigeDay, today:profile.prestigeToday, left:prestigeLeft(), max:PRESTIGE_MAX }),
@@ -7448,7 +7888,7 @@
   setTimeout(relayout, 400);
   setTimeout(openDailyOffer, 700);
   resetLayers();
-  try{ const __bt = $('buildTag'); if(__bt) __bt.textContent = 'сборка r55 · 25.11.2026'; }catch(e){}
+  try{ const __bt = $('buildTag'); if(__bt) __bt.textContent = 'сборка r68 · 06.12.2026'; }catch(e){}
 })();
 </script>
 
